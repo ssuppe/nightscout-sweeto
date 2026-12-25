@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Lato", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+  --color-sweeto-blue: #3C90F1;
+  --color-sweeto-blue-dark: #2B7AD8;
+  --color-sweeto-canvas: #F5F6FA;
+  --color-sweeto-border: #E2E6EC;
+  --color-sweeto-border-strong: #BFC6D1;
+  --color-sweeto-text: #161C22;
+  --color-sweeto-muted: #64707D;
+
+  /* 5-level TIR palette */
+  --color-tir-very-high: #E87A24;
+  --color-tir-very-high-text: #A55103;
+  --color-tir-high: #F6C84C;
+  --color-tir-high-text: #997100;
+  --color-tir-target: #58C496;
+  --color-tir-target-text: #026E4F;
+  --color-tir-low: #F0716F;
+  --color-tir-low-text: #D44042;
+  --color-tir-very-low: #B8293D;
+  --color-tir-very-low-text: #8F0F1C;
+
+  /* AGP blue bands */
+  --color-agp-median: #1E5AA8;
+  --color-agp-iqr: #7CAEF0;
+  --color-agp-outer: #C5DDF9;
+}
+
+@layer base {
+  body {
+    background-color: #F5F6FA;
+    color: rgba(22, 28, 34, 0.95);
+    font-family: "Lato", "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.sweeto-wordmark {
+  font-family: "Pacifico", "Lato", cursive, sans-serif;
+  letter-spacing: -0.02em;
+}

@@ -1,0 +1,16 @@
+# Standalone Docker Compose for Nightscout Sweeto
+# Hosts the Glooko-familiar Nightscout dashboard at http://localhost:8121/
+services:
+  sweeto:
+    build:
+      context: .
+      args:
+        - VITE_BASE=/
+    ports:
+      - "8121:80"
+    environment:
+      # Optional: runtime credentials for Nurse Access Code feature
+      - NURSE_ACCESS_CODE=${NURSE_ACCESS_CODE:-}
+      - NURSE_NIGHTSCOUT_URL=${NURSE_NIGHTSCOUT_URL:-}
+      - NURSE_NIGHTSCOUT_TOKEN=${NURSE_NIGHTSCOUT_TOKEN:-}
+    restart: unless-stopped

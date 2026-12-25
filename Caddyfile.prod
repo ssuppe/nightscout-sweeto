@@ -1,0 +1,77 @@
+# Caddyfile.prod — internal Caddy config for the nightscout-sweeto container
+# Listens on :80 and serves the Vite SPA with root and /sweeto subpath support + Nurse Mode proxy.
+
+:80 {
+    root * /srv
+
+    # Route authorized nurse requests to Nightscout (root path)
+    handle /api/nurse/* {
+        @nurse_disabled {
+            expression `"{$NURSE_ACCESS_CODE:}" == ""`
+        }
+        respond @nurse_disabled "Nurse Mode is not configured" 503
+
+        @unauthorized_nurse {
+            not header X-Nurse-Access-Code "{$NURSE_ACCESS_CODE:}"
+        }
+        respond @unauthorized_nurse "Unauthorized" 401
+
+        uri strip_prefix /api/nurse
+
+        @has_query_and_token {
+            expression `{query} != "" && "{$NURSE_NIGHTSCOUT_TOKEN:}" != ""`
+        }
+        @no_query_with_token {
+            expression `{query} == "" && "{$NURSE_NIGHTSCOUT_TOKEN:}" != ""`
+        }
+        rewrite @has_query_and_token {path}?{query}&token={$NURSE_NIGHTSCOUT_TOKEN:}
+        rewrite @no_query_with_token {path}?token={$NURSE_NIGHTSCOUT_TOKEN:}
+
+        reverse_proxy {$NURSE_NIGHTSCOUT_URL:http://127.0.0.1:8080} {
+            header_up Host {upstream_hostport}
+            header_up -X-Nurse-Access-Code
+        }
+    }
+
+    # Route authorized nurse requests to Nightscout (/sweeto subpath compatibility)
+    handle /sweeto/api/nurse/* {
+        @nurse_disabled {
+            expression `"{$NURSE_ACCESS_CODE:}" == ""`
+        }
+        respond @nurse_disabled "Nurse Mode is not configured" 503
+
+        @unauthorized_nurse {
+            not header X-Nurse-Access-Code "{$NURSE_ACCESS_CODE:}"
+        }
+        respond @unauthorized_nurse "Unauthorized" 401
+
+        uri strip_prefix /sweeto/api/nurse
+
+        @has_query_and_token {
+            expression `{query} != "" && "{$NURSE_NIGHTSCOUT_TOKEN:}" != ""`
+        }
+        @no_query_with_token {
+            expression `{query} == "" && "{$NURSE_NIGHTSCOUT_TOKEN:}" != ""`
+        }
+        rewrite @has_query_and_token {path}?{query}&token={$NURSE_NIGHTSCOUT_TOKEN:}
+        rewrite @no_query_with_token {path}?token={$NURSE_NIGHTSCOUT_TOKEN:}
+
+        reverse_proxy {$NURSE_NIGHTSCOUT_URL:http://127.0.0.1:8080} {
+            header_up Host {upstream_hostport}
+            header_up -X-Nurse-Access-Code
+        }
+    }
+
+    # Serve static files and fallback for /sweeto subpath SPA routing
+    @sweeto_subpath path /sweeto /sweeto/*
+    handle @sweeto_subpath {
+        try_files {path} /sweeto/index.html
+        file_server
+    }
+
+    # Default fallback for root SPA routing
+    handle * {
+        try_files {path} /index.html
+        file_server
+    }
+}
