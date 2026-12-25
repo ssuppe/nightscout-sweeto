@@ -6,7 +6,7 @@ Provide diabetic healthcare professionals accustomed to **Glooko** an immediatel
 ---
 
 ## 2. Visual Design System
-- **Typography**: `Lato, Helvetica Neue, Helvetica, Arial, sans-serif` (14px base); `Pacifico` lowercase white wordmark (`sweeto`).
+- **Typography**: `Lato, Helvetica Neue, Helvetica, Arial, sans-serif` (14px base); clean bold sans-serif (`Helvetica Neue` / `Helvetica`) lowercase white wordmark (`sweeto`).
 - **Core Palette**:
   - Top Brand Banner: `#3C90F1` (height `72px`)
   - Sub-Navigation Bar: `#FFFFFF` (height `64px`, `1px solid #E4E4E4` bottom border, `3px` `#3C90F1` active underline)

@@ -1,0 +1,16 @@
+# Standalone Docker Compose for Nightscout Sweeto
+# Host the Glooko-familiar Nightscout dashboard independently at http://localhost:8121/
+
+services:
+  nightscout-sweeto:
+    image: 'ghcr.io/ssuppe/nightscout-sweeto:latest'
+    container_name: nightscout-sweeto
+    pull_policy: if_not_present
+    environment:
+      - TZ=UTC
+    env_file:
+      - path: ./nightscout-sweeto.env
+        required: true
+    ports:
+      - '8121:80'
+    restart: unless-stopped
